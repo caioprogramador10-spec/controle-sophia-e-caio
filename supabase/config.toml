@@ -1,0 +1,9 @@
+project_id = "meu-controle-financeiro"
+
+# As funções validam quem chama (segredo do agendador ou sessão do usuário),
+# por isso a verificação automática de JWT fica desligada.
+[functions.send-reminders]
+verify_jwt = false
+
+[functions.generate-recurring]
+verify_jwt = false

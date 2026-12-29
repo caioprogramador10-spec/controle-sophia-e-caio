@@ -1,0 +1,86 @@
+/* Base: fontes, cores e estrutura. A paleta vem da logo: papel creme, ouro e oliva. */
+@font-face { font-family: Hanken; src: url(../assets/hanken-grotesk.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Bodoni; src: url(../assets/bodoni-moda.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #f3e3d1;                       /* cor exata do papel da logo, igual nos dois temas */
+  --bg: #f8f3ea; --surface: #fff; --sunken: #f4eee2;
+  --ink: #2a2616; --muted: #6b6550; --line: #e5dccb;
+  --brand: #575a1f; --brand-ink: #fff; --brand-soft: #ecebd5; --gold: #a9771c;
+  --ok: #2c7238; --ok-soft: #e2f0e0; --warn: #855709; --warn-soft: #faecc9; --danger: #ad2f28; --danger-soft: #fae2dd; --info: #2f5f91; --info-soft: #e0eaf5;
+  --s0: transparent; --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --side: 244px; --radius: 14px;
+  --title: Bodoni, 'Bodoni MT', Didot, Georgia, serif;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #17150f; --surface: #211f17; --sunken: #2a271d;
+  --ink: #f1ecdf; --muted: #aca58f; --line: #3a3629;
+  --brand: #d9b660; --brand-ink: #231d08; --brand-soft: #38321d; --gold: #d9b660;
+  --ok: #7fcb8a; --ok-soft: #1f3522; --warn: #efc162; --warn-soft: #3d3115; --danger: #f29186; --danger-soft: #452420; --info: #93bdeb; --info-soft: #1f3044;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1rem/1.5 Hanken, system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1 { font: 500 1.75rem/1.2 var(--title); }
+h2 { font-size: 1.0625rem; font-weight: 650; line-height: 1.3; }
+h3 { font-size: .9375rem; font-weight: 650; margin: 20px 0 4px; }
+a { color: var(--brand); text-underline-offset: 3px; }
+small { font-size: .8125rem; color: var(--muted); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+code { background: var(--sunken); padding: 1px 6px; border-radius: 5px; font-size: .875em; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.skip { position: fixed; top: -60px; left: 12px; z-index: 50; background: var(--surface); padding: 10px 16px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+.neg { color: var(--danger); }
+
+.boot { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--muted); }
+.boot img { border-radius: 22px; }
+
+/* Estrutura do aplicativo */
+.shell { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100dvh; }
+.sidebar { position: sticky; top: 0; height: 100dvh; overflow-y: auto; padding: 18px 12px; border-right: 1px solid var(--line); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 20px; color: inherit; text-decoration: none; }
+.brand img { border-radius: 12px; }
+.brand strong { display: block; font: 500 1.1875rem/1.2 var(--title); }
+#nav { display: grid; gap: 2px; }
+#nav a, .menu-list a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; color: var(--ink); text-decoration: none; }
+#nav a .icon, .menu-list .icon { color: var(--muted); }
+#nav a:hover, .menu-list a:hover { background: var(--sunken); }
+#nav a[aria-current] { background: var(--brand-soft); font-weight: 650; }
+#nav a[aria-current] .icon { color: var(--brand); }
+.main { min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 14px 32px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar h1 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.topbar-brand { display: none; }
+.topbar-brand img { display: block; border-radius: 9px; }
+.offline { padding: 10px 32px; background: var(--warn-soft); color: var(--warn); font-weight: 550; }
+#conteudo { padding: 24px 32px 48px; max-width: 1320px; outline: none; }
+.page { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.page-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.stack { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.tabbar { display: none; }
+
+/* Entrada: a metade da logo usa o mesmo papel dela, por isso a imagem não tem moldura */
+.auth { min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth-logo { background: var(--paper); color: #3d3517; display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px; }
+.auth-logo img { width: auto; height: min(56vh, 480px); }
+.auth-logo p { font: 500 1.875rem/1.2 var(--title); }
+.auth-logo small { color: #6d5f38; font-size: 1rem; }
+.auth-panel { display: grid; place-items: center; padding: 32px 24px; }
+.auth-box { width: min(100%, 380px); display: grid; gap: 18px; }
+.auth-box form { display: grid; gap: 20px; }
+.auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media print { .sidebar, .topbar, .tabbar, .actions { display: none !important; } .shell { display: block; } }
